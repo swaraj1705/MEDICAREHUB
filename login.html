@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Admin Login</title>
+
+<style>
+    body {
+        margin: 0;
+        font-family: Arial;
+        height: 100vh;
+
+        /* Hospital Building Image */
+        background: url("https://d9xge6df0lz6t.cloudfront.net/wp-content/uploads/2024/10/Building-a-Hospital-from-the-Ground-Up.jpg") no-repeat center center/cover;
+
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .overlay {
+        background: rgba(0,0,0,0.6);
+        padding: 40px;
+        border-radius: 15px;
+        text-align: center;
+        color: white;
+        width: 300px;
+        backdrop-filter: blur(10px);
+    }
+
+    h2 {
+        margin-bottom: 20px;
+    }
+
+    input {
+        width: 100%;
+        padding: 10px;
+        margin: 10px 0;
+        border: none;
+        border-radius: 8px;
+    }
+
+    button {
+        width: 100%;
+        padding: 10px;
+        border: none;
+        border-radius: 20px;
+        background: linear-gradient(45deg, #00c6ff, #0072ff);
+        color: rgb(252, 243, 243);
+        font-size: 16px;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    button:hover {
+        transform: scale(1.05);
+    }
+
+    .logo {
+        font-size: 40px;
+        margin-bottom: 10px;
+    }
+</style>
+
+</head>
+
+<body>
+
+<div class="overlay">
+
+    <div class="logo">🏥</div>
+
+    <h2>Admin Login</h2>
+
+    <input id="user" placeholder="Username">
+    <input id="pass" type="password" placeholder="Password">
+
+    <button onclick="login()">Login</button>
+
+</div>
+
+<script>
+async function login() {
+    const username = document.getElementById("user").value;
+    const password = document.getElementById("pass").value;
+
+    const res = await fetch("http://localhost:3000/login", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({ username, password })
+    });
+
+    const data = await res.json();
+
+    if (data.success) {
+        window.location.href = "admin.html";
+    } else {
+        alert("Wrong username/password ❌");
+    }
+}
+</script>
+
+</body>
+</html>

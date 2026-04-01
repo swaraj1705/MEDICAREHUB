@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Admin Panel</title>
+
+<style>
+    body {
+        margin: 0;
+        font-family: Arial;
+
+        /* SAME hospital image */
+        background: url("hospital.jpg") no-repeat center center/cover;
+        min-height: 100vh;
+    }
+
+    /* Overlay */
+    .container {
+        background: rgba(0,0,0,0.6);
+        margin: 20px;
+        padding: 20px;
+        border-radius: 15px;
+        color: white;
+        backdrop-filter: blur(8px);
+    }
+
+    h1 {
+        text-align: center;
+        color: #00c6ff;
+    }
+
+    /* Dashboard card */
+    .dashboard {
+        display: flex;
+        justify-content: center;
+        margin-bottom: 20px;
+    }
+
+    .card {
+        background: white;
+        color: black;
+        padding: 15px 25px;
+        border-radius: 10px;
+        font-weight: bold;
+    }
+
+    /* Search */
+    input {
+        padding: 10px;
+        width: 250px;
+        border-radius: 8px;
+        border: none;
+        margin-bottom: 15px;
+    }
+
+    /* Table */
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        background: white;
+        color: black;
+        border-radius: 10px;
+        overflow: hidden;
+    }
+
+    th, td {
+        padding: 12px;
+        border-bottom: 1px solid #ddd;
+        text-align: center;
+    }
+
+    th {
+        background: #0072ff;
+        color: white;
+    }
+
+    /* Buttons */
+    button {
+        padding: 6px 12px;
+        border: none;
+        border-radius: 10px;
+        cursor: pointer;
+        background: red;
+        color: white;
+    }
+
+    button:hover {
+        background: darkred;
+    }
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Admin Dashboard 🏥</h1>
+
+<!-- Dashboard -->
+<div class="dashboard">
+    <div class="card">Total Bookings: <span id="total"></span></div>
+</div>
+
+<!-- Search -->
+<div style="text-align:center;">
+    <input id="search" placeholder="Search by name" onkeyup="searchBooking()">
+</div>
+
+<!-- Table -->
+<table>
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Doctor</th>
+            <th>Date</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+    <tbody id="data"></tbody>
+</table>
+
+</div>
+
+<script>
+async function loadData() {
+    const res = await fetch("http://localhost:3000/bookings");
+    const bookings = await res.json();
+
+    const table = document.getElementById("data");
+    table.innerHTML = "";
+
+    document.getElementById("total").innerText = bookings.length;
+
+    bookings.forEach((b, index) => {
+        table.innerHTML += `
+            <tr>
+                <td>${b.name}</td>
+                <td>${b.email}</td>
+                <td>${b.doctor}</td>
+                <td>${b.date}</td>
+                <td>
+                    <button onclick="deleteBooking(${index})">Delete</button>
+                </td>
+            </tr>
+        `;
+    });
+}
+
+async function deleteBooking(index) {
+    await fetch(`http://localhost:3000/delete/${index}`, {
+        method: "DELETE"
+    });
+
+    loadData();
+}
+
+function searchBooking() {
+    const input = document.getElementById("search").value.toLowerCase();
+    const rows = document.querySelectorAll("tbody tr");
+
+    rows.forEach(row => {
+        const name = row.children[0].innerText.toLowerCase();
+
+        row.style.display = name.includes(input) ? "" : "none";
+    });
+}
+
+loadData();
+</script>
+
+</body>
+</html>

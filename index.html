@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MediCare Hub</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- Navbar -->
+<header>
+    <div class="logo">
+        <img src="https://cdn-icons-png.flaticon.com/512/3774/3774299.png">
+        <h1><span>Medi</span>Care Hub</h1>
+    </div>
+
+    <nav>
+        <a href="#">Home</a>
+        <a href="#doctors">Doctors</a>
+        <a href="#booking">Book</a>
+        <a href="#email">Contact</a>
+    </nav>
+</header>
+
+<!-- Hero -->
+<section class="hero">
+    <div class="hero-content">
+        <h2>Your Health, Our Priority</h2>
+        <p>Book appointments with top doctors instantly</p>
+        <button onclick="scrollToBooking()">Book Appointment</button>
+    </div>
+</section>
+
+<!-- Doctors -->
+<section class="doctors" id="doctors">
+    <h2>Our Doctors</h2>
+
+    <div class="doctors-container">
+
+        <div class="card">
+            <div class="doc-icon">👨‍⚕️</div>
+            <h3>Dr. Amit Joshi</h3>
+            <p>Cardiologist</p>
+            <button onclick="scrollToBooking()">Book Now</button>
+        </div>
+
+        <div class="card">
+            <div class="doc-icon">👩‍⚕️</div>
+            <h3>Dr. Sneha Deshmukh</h3>
+            <p>Dentist</p>
+            <button onclick="scrollToBooking()">Book Now</button>
+        </div>
+
+        <div class="card">
+            <div class="doc-icon">👨‍⚕️</div>
+            <h3>Dr. Imran Shaikh</h3>
+            <p>General Physician</p>
+            <button onclick="scrollToBooking()">Book Now</button>
+        </div>
+
+        <div class="card">
+            <div class="doc-icon">👩‍⚕️</div>
+            <h3>Dr. Pooja Kulkarni</h3>
+            <p>Gynecologist</p>
+            <button onclick="scrollToBooking()">Book Now</button>
+        </div>
+
+    </div>
+</section>
+
+<!-- Booking -->
+<section class="booking" id="booking">
+    <h2>Book Appointment</h2>
+
+    <form id="bookingForm">
+        <input type="text" id="name" placeholder="Your Name" required>
+        <input type="email" id="email" placeholder="Email" required>
+
+        <select id="doctor" required>
+            <option>Select Doctor</option>
+            <option>Dr. Amit Joshi</option>
+            <option>Dr. Sneha Deshmukh</option>
+            <option>Dr. Imran Shaikh</option>
+            <option>Dr. Pooja Kulkarni</option>
+        </select>
+
+        <input type="date" id="date" required>
+        <button type="submit">Submit</button>
+
+        <p class="success-msg" id="successMsg">Appointment Booked Successfully ✅</p>
+    </form>
+</section>
+
+<!-- Footer -->
+<footer>
+    <div class="footer-left">
+        <p>🕒 24/7 Service Available</p>
+        <p>📍 Andheri West, Mumbai, Maharashtra</p>
+    </div>
+
+    <div class="footer-center">
+        <p>📞 +91 98765 43210</p>
+        <p>📧 medicarehub@gmail.com</p>
+    </div>
+
+    <div class="footer-right">
+        <p>© 2026 MediCare Hub. All rights reserved.</p>
+    </div>
+</footer>
+
+<script src="script.js"></script>
+
+</body>
+</html>
